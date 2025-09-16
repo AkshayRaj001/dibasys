@@ -1,0 +1,159 @@
+import 'package:flutter/material.dart';
+
+class CheckInPage extends StatefulWidget {
+  const CheckInPage({super.key});
+
+  @override
+  State<CheckInPage> createState() => _CheckInPageState();
+}
+
+class _CheckInPageState extends State<CheckInPage> {
+  String? selectedProject;
+  String? selectedGate;
+  String workType = "Budget";
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.black,
+      appBar: AppBar(
+        title: const Text("Check-in"),
+        backgroundColor: Colors.black,
+      ),
+      body: Padding(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            const Text(
+              "Select Check-in Type",
+              style: TextStyle(fontSize: 18, color: Colors.white70),
+            ),
+            const SizedBox(height: 20),
+
+            // Worker Icon Box
+            Container(
+              padding: const EdgeInsets.all(20),
+              decoration: BoxDecoration(
+                border: Border.all(color: Colors.white, width: 1.5),
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Column(
+                children: [
+                  Image.asset(
+                    "assets/Img/w.png",
+                    height: 60,
+                    width: 60,
+                    fit: BoxFit.contain,
+                  ),
+                  const SizedBox(height: 10),
+                  const Text("Worker",
+                      style: TextStyle(fontSize: 18, color: Colors.white)),
+                ],
+              ),
+            ),
+            const SizedBox(height: 30),
+
+            // Project Dropdown
+            DropdownButtonFormField<String>(
+              dropdownColor: Colors.black,
+              value: selectedProject,
+              decoration: InputDecoration(
+                labelText: "Projects",
+                labelStyle: const TextStyle(color: Colors.white70),
+                enabledBorder: OutlineInputBorder(
+                  borderSide: const BorderSide(color: Colors.white, width: 1.5),
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderSide: const BorderSide(color: Colors.orange, width: 2),
+                  borderRadius: BorderRadius.circular(8),
+                ),
+              ),
+              style: const TextStyle(color: Colors.white),
+              items: ["Project A", "Project B", "Project C"]
+                  .map((e) => DropdownMenuItem(
+                value: e,
+                child: Text(e, style: const TextStyle(color: Colors.white)),
+              ))
+                  .toList(),
+              onChanged: (val) => setState(() => selectedProject = val),
+            ),
+            const SizedBox(height: 20),
+
+
+            DropdownButtonFormField<String>(
+              dropdownColor: Colors.black,
+              value: selectedGate,
+              decoration: InputDecoration(
+                labelText: "Gates",
+                labelStyle: const TextStyle(color: Colors.white70),
+                enabledBorder: OutlineInputBorder(
+                  borderSide: const BorderSide(color: Colors.white, width: 1.5),
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderSide: const BorderSide(color: Colors.orange, width: 2),
+                  borderRadius: BorderRadius.circular(8),
+                ),
+              ),
+              style: const TextStyle(color: Colors.white),
+              items: ["Gate 1", "Gate 2", "Gate 3"]
+                  .map((e) => DropdownMenuItem(
+                value: e,
+                child: Text(e, style: const TextStyle(color: Colors.white)),
+              ))
+                  .toList(),
+              onChanged: (val) => setState(() => selectedGate = val),
+            ),
+            const SizedBox(height: 30),
+
+
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Radio(
+                  value: "Budget",
+                  groupValue: workType,
+                  activeColor: Colors.orange,
+                  onChanged: (val) {
+                    setState(() => workType = val.toString());
+                  },
+                ),
+                const Text("Budget", style: TextStyle(color: Colors.white)),
+                const SizedBox(width: 30),
+                Radio(
+                  value: "Issue",
+                  groupValue: workType,
+                  activeColor: Colors.orange,
+                  onChanged: (val) {
+                    setState(() => workType = val.toString());
+                  },
+                ),
+                const Text("Issue", style: TextStyle(color: Colors.white)),
+              ],
+            ),
+            const SizedBox(height: 30),
+
+            ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.orange,
+                padding:
+                const EdgeInsets.symmetric(horizontal: 60, vertical: 16),
+              ),
+              onPressed: () {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text("Checked-in successfully!")),
+                );
+              },
+              child: const Text(
+                "Check-in",
+                style: TextStyle(color: Colors.white, fontSize: 18),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
