@@ -1,16 +1,72 @@
-# dibasys
+Add assets
 
-A new Flutter project.
+Place the worker icon image inside assets/Img/w.png.
 
-## Getting Started
+Update your pubspec.yaml to include:
 
-This project is a starting point for a Flutter application.
+flutter:
+  assets:
+    - assets/Img/w.png
 
-A few resources to get you started if this is your first Flutter project:
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+Run the app
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+flutter run
+
+🛠️ Project Structure
+lib/
+│
+├── main.dart          # Entry point of the app
+│
+└── view/
+    ├── Login.dart     # Login screen
+    ├── Home.dart      # Home screen with manual check-in button
+    └── checking_Popup.dart # Popup dialog for check-in
+
+💡 Approach
+
+UI Theme: Dark mode with orange highlights for better readability and modern styling.
+
+Navigation:
+
+App starts at LoginPage.
+
+Navigates to HomePage after login.
+
+HomePage includes a drawer, bottom navigation bar, and working hours section.
+
+Manual Check-in:
+
+Triggered via a button on the home screen.
+
+Opens a custom popup dialog (CheckInDialog).
+
+Popup Dialog Features:
+
+Worker type display with an icon.
+
+Dropdowns for Project and Gate selection.
+
+Radio buttons for Work Type (Budget/Issue).
+
+Confirming check-in closes the dialog and shows a SnackBar.
+
+✅ Example Flow
+
+User logs in → redirected to Home.
+
+Home screen shows working hours + "Manual Check-in" button.
+
+Clicking the button → opens a Check-in dialog.
+
+User selects project, gate, and work type → confirms.
+
+Success message is displayed via SnackBar.
+
+📌 Tech Stack
+
+Flutter (Dart)
+
+Material Design Widgets
+
+State management handled locally with setState.
